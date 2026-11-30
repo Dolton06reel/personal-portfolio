@@ -3,46 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About / Contact | Personal Portfolio</title>
+  <meta name="description" content="Learn more about Dolton Reel and use the contact form.">
+  <title>About &amp; Contact | Dolton Reel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <p>Personal Portfolio</p>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects / Work</a></li>
-        <li><a href="about.html" aria-current="page">About / Contact</a></li>
-      </ul>
-    </nav>
-    <h1>About Me and Contact</h1>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Dolton Reel portfolio home">MyPortfolio</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+      <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section aria-labelledby="about-heading">
-      <h2 id="about-heading">A Little About Me</h2>
-      <p>Write a short biography here, including your interests, education, goals, and what you enjoy creating.</p>
-      <h3>Skills and Interests</h3>
-      <ul>
-        <li>HTML and web development</li>
-        <li>Problem solving</li>
-        <li>Add another skill or interest</li>
-      </ul>
+  <main id="main-content" class="container">
+    <header class="page-heading">
+      <p class="eyebrow">Get to know me</p>
+      <h1>About Me</h1>
+      <p>Thanks for stopping by. Here's a little more about me and how to reach out.</p>
+    </header>
+
+    <section class="about-layout" aria-labelledby="about-heading">
+      <div class="profile-panel" aria-hidden="true"><span>DR</span></div>
+      <div class="about-copy">
+        <h2 id="about-heading">Hello, I'm Dolton.</h2>
+        <p>I'm a student and aspiring web developer with a passion for gaming, technology, and creative problem solving. I enjoy learning new things and building projects that make an impact.</p>
+        <h3>Skills I'm Developing</h3>
+        <ul class="skill-list">
+          <li>HTML and semantic page structure</li>
+          <li>CSS and visual design</li>
+          <li>Accessibility and inclusive design</li>
+          <li>Creative problem solving</li>
+        </ul>
+      </div>
     </section>
 
-    <section aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Get in Touch</h2>
-      <p>Replace the placeholders below with contact details or professional profile links you want to share.</p>
-      <ul>
-        <li>Email: <a href="mailto:you@example.com">you@example.com</a></li>
-        <li>GitHub: <a href="https://github.com/your-username">github.com/your-username</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/">LinkedIn profile</a></li>
-      </ul>
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Me</h2>
+      <p class="section-intro">Have a question or want to connect? Use the form below.</p>
+
+      <form id="contact-form" novalidate>
+        <div id="form-errors" class="error-summary" role="alert" aria-live="assertive" tabindex="-1" hidden>
+          <h3>Please correct the following:</h3>
+          <ul id="error-list"></ul>
+        </div>
+
+        <fieldset>
+          <legend>Your contact information</legend>
+          <div class="form-field">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required
+                   aria-describedby="name-hint name-error">
+            <small id="name-hint" class="field-hint">Enter your first and last name.</small>
+            <small id="name-error" class="field-error"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   aria-describedby="email-hint email-error">
+            <small id="email-hint" class="field-hint">Use an email address where you can be reached.</small>
+            <small id="email-error" class="field-error"></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your message</legend>
+          <div class="form-field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" aria-describedby="subject-hint">
+            <small id="subject-hint" class="field-hint">A short description of your message (optional).</small>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required
+                      aria-describedby="message-hint message-error"></textarea>
+            <small id="message-hint" class="field-hint">Please enter at least 10 characters.</small>
+            <small id="message-error" class="field-error"></small>
+          </div>
+        </fieldset>
+
+        <p class="required-note">Fields marked with * are required.</p>
+        <button class="button" type="submit">Check Message</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-note">This is a front-end demonstration. It validates the form in your browser but does not send or store messages; a form service or server endpoint must be connected to receive submissions.</p>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Your Name. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="container"><p>© 2026 Dolton Reel. All rights reserved.</p></div>
   </footer>
 </body>
 </html>
